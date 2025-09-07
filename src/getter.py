@@ -3,6 +3,10 @@ from pathlib import Path
 import os
 import pandas as pd
 
+def clear_metric(metric_path):
+    if os.path.exists(metric_path):
+        os.remove(metric_path)
+
 def get_projFolder():
     return Path(os.path.dirname(os.path.abspath(__file__))).parent;
 
@@ -38,6 +42,13 @@ def get_csvFolder(datasetName):
 def get_pklPath(datasetName):
     projectFolder = get_projFolder();
     out_path = projectFolder.joinpath(f"dataset/{datasetName}/{datasetName}-iot-tip.pkl")
+    print("out_path:", out_path)
+    return out_path
+
+def get_datasetJsonPath(datasetName):
+    projectFolder = get_projFolder();
+    out_path = projectFolder.joinpath(f"dataset/{datasetName}/{datasetName}-iot-tip.json")
+    print("out_path:", out_path)
     return out_path
 
 

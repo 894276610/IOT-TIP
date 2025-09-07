@@ -51,7 +51,7 @@ def k_fold_split(dataset_dict, split_num):
     device_index_gen_dict = {}
     
     for device_type, distribution in dataset_dict.items():
-        print(device_type, len(distribution))
+        # print(device_type, len(distribution))
         device_index = np.arange(0, len(distribution))
         kf = KFold(n_splits=split_num) # 2:1
         generator = kf.split(device_index)

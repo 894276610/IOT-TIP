@@ -1,6 +1,8 @@
 import pickle
 import pandas as pd
 import getter
+import collections
+import json
 
 def isTrafficTooShort(current_df):
     if len(current_df) < 20:
@@ -19,24 +21,13 @@ def get_mac_byName(name):
     result = mapping_df.loc[mapping_df['Device'] == name, 'MAC']
     return result.iloc[0]
 
-def update_pklenDistribution(dict, key):
-    key_exist = dict.get(key)
-    if key_exist is None:
-        dict[key] = 1
-    else:
-        dict[key] += 1
+def update_pklenDistribution(counter_dict, key):
+    counter_dict[key] = counter_dict.get(key, 0) + 1
 
-def update_dataset(dict, key, value):
-
-    if len(dict) == 0:
+def update_dataset(d, key, value):
+    if not d:
         return
-
-    key_exist = dict.get(key)
-
-    if key_exist is not None:
-        dict[key].append(value)
-    else:
-        dict[key] = [value]
+    d.setdefault(key, []).append(value)
 
 def extract_signed_len(row, mac):
     len = row.iloc[2]
@@ -49,25 +40,17 @@ def extract_signed_len(row, mac):
         return -len
     else:
         raise TypeError()
-
-def make_device_pklenDistribution_byPath(csv_file, mac):
-    device_len_distribution_dict = {}
+    
+def make_pklenDistribution(csv_file, mac):
     df = pd.read_csv(csv_file, sep='@')
 
-    if isTrafficTooShort(df):
-        return device_len_distribution_dict; 
+    # if isTrafficTooShort(df):
+    #     return {}; 
     
-    for _, row in df.iterrows():
-        signed_len = extract_signed_len(row, mac)
-        update_pklenDistribution(device_len_distribution_dict, signed_len)
-    return device_len_distribution_dict;
+    signed_lens = df.apply(lambda row: extract_signed_len(row, mac), axis=1)
+    dev_pktlenCounter = collections.Counter(signed_lens)
 
-# def make_device_pklenDistribution(df, mac):
-#     device_len_distribution_dict = {}
-#     for _, row in df.iterrows():
-#         signed_len = extract_signed_len(row, mac)
-#         update_pklenDistribution(device_len_distribution_dict, signed_len)
-#     return device_len_distribution_dict;
+    return dev_pktlenCounter;
 
 def Csv2Pkl(datasetName):
     csv_folder = getter.get_csvFolder(datasetName) 
@@ -76,10 +59,19 @@ def Csv2Pkl(datasetName):
     for csv_file in csv_folder.rglob("*.csv"):
         device_name = csv_file.parent.stem
         device_model = get_devModel_byName(device_name)
-        device_len_distribution_dict = make_device_pklenDistribution_byPath(csv_file, get_mac_byName(device_name))
-        
-        update_dataset(dataset, device_model, device_len_distribution_dict)
-       
+        pktdistCnt = make_pklenDistribution(csv_file, get_mac_byName(device_name))
+        if not pktdistCnt:
+            print(device_model)
+            continue
+        dataset.setdefault(device_model, []).append(pktdistCnt)
+    
     out_path = getter.get_pklPath(datasetName)
     with open(out_path, 'wb') as pkl_file:
         pickle.dump(dataset, pkl_file)
+
+    out_path = getter.get_datasetJsonPath(datasetName)
+    with open(out_path, 'w') as json_file:
+        json.dump(dataset, json_file, indent=4)
+    
+if __name__ == "__main__":
+    Csv2Pkl("Aalto")

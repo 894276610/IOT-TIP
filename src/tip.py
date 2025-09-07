@@ -9,7 +9,7 @@ import utils
 import numpy as np
 
 class TIP:
-    def __init__(self, conversion_type, mode, known_devices, unknown_device):
+    def __init__(self, conversion_type, mode, known_devices, unknown_device="No unknown device"):
         self.tf = defaultdict(dict)
         self.idf = defaultdict(float)
         self.tf_idf = defaultdict(dict)
@@ -19,33 +19,33 @@ class TIP:
         self.known_devices = known_devices
         self.unknown_device = unknown_device
         self.threshold = 0
-
         self.pscore_list = {}
-        self.train_data = {}
   
       # {设备名称1：{词1：概率1*此词idf，词2:概率2*此词idf...}，设备名称2：{词3：概率3*此词idf，词4:概率4*此词idf...}...}           
     
     def train(self, train_data):
 
         self.pscore_list = {}
-        self.train_data = train_data    
-        tf_idf = self._calculate_tf_idf(train_data)
+        self.tf_idf = self._calculate_tf_idf(train_data)
+        
         mean_distribution = self._calculate_mean_PktDistribution_dict(train_data)
-        pscore_list = self.cat_Tfidf_meanDistribution(tf_idf, mean_distribution)
-        return pscore_list
+        self.pscore_list = self.cat_Tfidf_meanDistribution(self.tf_idf, mean_distribution)
+        return self.pscore_list
 
     def _calculate_tf_idf(self, train_data):
         tf_idf = defaultdict(dict)
-        tf = self._calculate_tf(train_data)
-        idf = self._calculate_idf(train_data)
+        self.tf = self._calculate_tf(train_data)
+        self.idf = self._calculate_idf(train_data)
 
-        for device_name, tf_key_pairs in tf.items():
+        for device_name, tf_key_pairs in self.tf.items():
             for word, word_tf in tf_key_pairs.items():
-                tf_idf[device_name][word] =  word_tf * idf[word]
+                tf_idf[device_name][word] =  word_tf * self.idf[word]
+        
+        return tf_idf
 
     # {设备名称1：{词1：概率1，词2:概率2...}，设备名称2：{词3：概率3，词4:概率4...}...}
-    # 概率 = 计数/样本个数
-    def _calculate_tf(train_data):
+    # 概率 = 计数(仅统计是否出现过这个词，与概率无关）/样本个数
+    def _calculate_tf(self, train_data):
         tf = defaultdict(dict)
         for device_type, sample_list in train_data.items():
             sample_num = len(sample_list)
@@ -55,7 +55,7 @@ class TIP:
         return tf
 
     # {词1：一类设备中出现至少一次的概率的倒数，词2：一类设备中出现至少一次的概率的倒数，...}
-    def _calculate_idf(train_data):
+    def _calculate_idf(self, train_data):
         idf = defaultdict(float)
         pktlen_devFrequency = Counter() 
         device_type_number = len(train_data)
@@ -74,10 +74,10 @@ class TIP:
             idf[key] = (device_type_number / count) 
         return idf
 
-    def _calculate_mean_PktDistribution_dict(self): 
+    def _calculate_mean_PktDistribution_dict(self, train_data): 
         mean_PktDistributions = defaultdict(dict)
         
-        for device_model, distribution_list in self.train_data.items():                     
+        for device_model, distribution_list in train_data.items():                     
             mean_PktDistributions[device_model] = self._mean_pktDistribution(distribution_list)
 
         return mean_PktDistributions 
@@ -95,7 +95,7 @@ class TIP:
     # {设备名称1：{词1：(tf_idf，mean_distribution)，词2: (tf_idf，mean_distribution)...}，
     # 设备名称2：{词3： (tf_idf，mean_distribution) ，词4: (tf_idf，mean_distribution)...}...}
 
-    def cat_Tfidf_meanDistribution(tf_idf, mean_distribution):
+    def cat_Tfidf_meanDistribution(self, tf_idf, mean_distribution):
         pscore_list = defaultdict(dict)
         for device, device_tf_idf in tf_idf.items():
             pscore_list[device] = {
@@ -131,7 +131,7 @@ class TIP:
 
         return conf_matrix, unique_classes
     
-    def _get_dfRow_Metric(unknown_device, y_true, y_pred):
+    def _get_dfRow_Metric(self, unknown_device, y_true, y_pred):
 
         metrics = {
         'Accuracy': accuracy_score(y_true, y_pred),
@@ -142,10 +142,12 @@ class TIP:
 
         data = {k: [f"{v:.4f}"] for k, v in metrics.items()}
         data['unknown device'] = unknown_device
+        if len(data['unknown device']) == 0:
+            data['unknown device'] = ["No unknown device"]
 
         return pd.DataFrame(data) 
 
-    def _concate_metricRow(metricPath, newRow):
+    def _concate_metricRow(self, metricPath, newRow):
         try:    
             df = pd.read_csv(metricPath)
             df = pd.concat([df, newRow], ignore_index=True)
@@ -158,11 +160,11 @@ class TIP:
         if name == "gaussian":
             return math.exp(-(val_1-val_2)**2)
         elif name == "linear":
-            return - abs(val_1-val_2)
+            return -abs(val_1-val_2)
         elif name == "sqrt-gaussian":
             return math.exp(-(math.sqrt(val_1)-math.sqrt(val_2))**2)
         elif name == "sqrt-linear":
-            return - abs(math.sqrt(val_1)-math.sqrt(val_2))
+            return -abs(math.sqrt(val_1)-math.sqrt(val_2))
         elif name == "inverse-log":
             abs_val = abs(math.sqrt(val_1) - math.sqrt(val_2))
             if(abs_val == 0):
@@ -214,13 +216,13 @@ class TIP:
     def _get__get_devProbabilities_of_distribution(raw_scores):
         return utils.softmax(raw_scores)
 
-    def _predict_device(self, true_device, pkt_distributions, pscore_list):
+    def _predict_device(self, true_device, pkt_distributions):
 
         y_true = []
         y_pred = []
 
         for distribution in pkt_distributions:
-            pred_dev = self._predict_distribution(distribution, pscore_list);
+            updated_score_max, pred_dev = self._predict_distribution(distribution, self.pscore_list);
             y_true.append(true_device)
             y_pred.append(pred_dev)          
 
@@ -232,8 +234,10 @@ class TIP:
         updated_score_max = -10000;
 
         for dev in pscore_list.keys():
+            
             currentScore = self._compute_score(distribution, pscore_list[dev])
             if currentScore > updated_score_max:
+                
                 updated_score_max = currentScore
                 updated_pred_device = dev
         
@@ -246,6 +250,10 @@ class TIP:
                 tf_score, avg_times = precomputed_device[key]
                 prob_score = self._conversion(avg_times, times, self.conversion_type)        
                 score += prob_score * tf_score
+            elif self.conversion_type == "sqrt-linear" or self.conversion_type == "linear":
+                prob_score = self._conversion(0, times, self.conversion_type)        
+                score += prob_score * self.idf[key]
+
 
         return score/len(entry)
     
