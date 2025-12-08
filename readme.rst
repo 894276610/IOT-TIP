@@ -3,6 +3,4 @@
 
 IOT-TIP 项目是基于Python的物联网设备被动识别技术项目。 本项目通过分析报文长度信息特征，实现对物联网设备的被动识别。
 
-.. tip::
-
-    请打开 docs/build/html/index.html 文件，浏览项目文档。
++ 请打开 docs/build/html/index.html 文件，浏览项目文档。
