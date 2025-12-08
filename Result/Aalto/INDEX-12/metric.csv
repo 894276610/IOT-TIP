@@ -1,0 +1,9 @@
+,Accuracy,Recall (Macro),Precision (Macro),F1 Score (Macro),unknown device,0
+0,0.939,0.9409,0.9473,0.9398,No unknown device,
+1,0.905,0.9096,0.9159,0.9079,No unknown device,
+2,0.9235,0.9283,0.9326,0.9262,No unknown device,
+3,0.9263,0.9281,0.9392,0.925,No unknown device,
+Accuracy,,,,,,0.92345
+Recall (Macro),,,,,,0.926725
+Precision (Macro),,,,,,0.93375
+F1 Score (Macro),,,,,,0.924725

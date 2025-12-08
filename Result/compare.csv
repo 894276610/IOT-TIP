@@ -1,0 +1,6 @@
+MethodName,Accuracy
+IoTSentinel, 81.5
+IOT-TIP,92
+IOT-TIP(Non-trival),95.2
+TrustCom, 90.5
+IoTDevID,74.5

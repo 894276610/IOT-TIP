@@ -3,17 +3,28 @@ from pathlib import Path
 import os
 import pandas as pd
 
-def clear_metric(metric_path):
-    if os.path.exists(metric_path):
-        os.remove(metric_path)
-
 def get_projFolder():
     return Path(os.path.dirname(os.path.abspath(__file__))).parent;
 
-def get_dataDict(datasetName):
+def get_resultFolder(datasetName = "None"):
     projectFolder = get_projFolder();
+    if datasetName == "None":
+        return projectFolder.joinpath(f"Result")
+    else:
+        return projectFolder.joinpath(f"Result/{datasetName}")
 
-    pkl_path = projectFolder.joinpath(f"dataset/{datasetName}/{datasetName}-iot-tip.pkl")
+def get_datasetFolder(datasetName):
+    projectFolder = get_projFolder();
+    return projectFolder.joinpath(f"dataset/{datasetName}")
+
+def get_pklData(datasetName, filterNonsense = False):
+    datasetFolder = get_datasetFolder(datasetName)
+
+    if filterNonsense:
+        pkl_path = f"{datasetFolder}/{datasetName}-iot-tip_filterNonsense.pkl"
+    else:
+        pkl_path = f"{datasetFolder}/{datasetName}-iot-tip.pkl"
+        
     return get_dict_from_pkl(pkl_path)
 
 def get_dict_from_pkl(path):
@@ -24,53 +35,42 @@ def get_dict_from_pkl(path):
     return my_dict
 
 def get_outFolder(datasetName):
-    projectFolder = get_projFolder();
-    return projectFolder.joinpath(f"dataset/{datasetName}/Output")
+    return Path(f"{get_datasetFolder(datasetName)}/Output")
 
 def get_mappingPath(datasetName):
-    projectFolder = get_projFolder();
-    return projectFolder.joinpath(f"dataset/{datasetName}/device_mappings.csv")
+    return Path(f"{get_datasetFolder(datasetName)}/device_mappings.csv")
 
 def get_rawFolder(datasetName):
-    projectFolder = get_projFolder();
-    return projectFolder.joinpath(f"dataset/{datasetName}/RAW")
+    return Path(f"{get_datasetFolder(datasetName)}/RAW")
 
 def get_csvFolder(datasetName):
-    projectFolder = get_projFolder();
-    return projectFolder.joinpath(f"dataset/{datasetName}/CSV")
+    return Path(f"{get_datasetFolder(datasetName)}/CSV")
 
 def get_pklPath(datasetName):
-    projectFolder = get_projFolder();
-    out_path = projectFolder.joinpath(f"dataset/{datasetName}/{datasetName}-iot-tip.pkl")
-    print("out_path:", out_path)
-    return out_path
+    return Path(f"{get_datasetFolder(datasetName)}/{datasetName}-iot-tip.pkl")
 
 def get_datasetJsonPath(datasetName):
-    projectFolder = get_projFolder();
-    out_path = projectFolder.joinpath(f"dataset/{datasetName}/{datasetName}-iot-tip.json")
-    print("out_path:", out_path)
-    return out_path
-
+    return Path(f"{get_datasetFolder(datasetName)}/{datasetName}-iot-tip.json")
 
 def get_settingCsv(datasetName):
-    projectFolder = get_projFolder();
-    out_path = projectFolder.joinpath(f"dataset/{datasetName}/Output/lab_result.csv");
-    return out_path
+    return Path(f"{get_resultFolder(datasetName)}/lab_result.csv")
 
 class KSetting:
-    def __init__(self, id, dataset, method, conversionType, fold, mode):
+    def __init__(self, id, dataset, method, conversionType, fold, mode, filterNonsense, inverseTrainTest):
         self.id = id
         self.dataset = dataset
         self.method =  method
         self.conversionType = conversionType
         self.fold = fold
         self.mode = mode
-    
+        self.filterNonsense = filterNonsense
+        self.inverseTrainTest = inverseTrainTest
+        
     def getDataDict(self):
-        return get_dataDict(self.dataset)
+        return get_pklData(self.dataset, self.filterNonsense )
     
     def getOutputFolder(self):
-        return get_outFolder(self.dataset)
+        return get_resultFolder(self.dataset)
 
     def getDetailFolder(self):
         import os 
@@ -81,12 +81,14 @@ class KSetting:
     def getCMPath(self):
         return self.getDetailFolder().joinpath(f"cm.png")
     
-    def getDetailMetric(self):
+    def getResultMetricPath(self):
         return self.getDetailFolder().joinpath(f"metric.csv")
 
-def get_kSettings(datasetName, index):
-    series = pd.read_csv(get_settingCsv(datasetName), index_col=0).loc[index] 
-    return KSetting(index, series['Dataset'], series['Method'], series['ConversionType'], series['Fold'], series['Mode'])
+def get_kSettings(datasetName, lab_index):
+    series = pd.read_csv(get_settingCsv(datasetName), index_col=0).loc[lab_index] 
+    print("series,", series)
+    return KSetting(lab_index, series['Dataset'], series['Method'], series['ConversionType'], series['Fold'], 
+                    series['Mode'], series['FilterNonsense'], series['InverseTrainTest'])
 
 if __name__ == "__main__":
     setting = get_kSettings("Aalto", 3)
