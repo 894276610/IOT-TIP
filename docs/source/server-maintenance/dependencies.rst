@@ -2,6 +2,7 @@ Python项目依赖管理
 =======================
 
 .. code-block::
+    
     # 1. 生成仅包含项目实际使用的依赖（比 pip freeze 更精准）
     pip install pipreqs
     pipreqs /path/to/project --force  # 生成 requirements.txt

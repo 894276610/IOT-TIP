@@ -9,7 +9,4 @@ IOT-TIP物联网设备识别方法
 .. toctree::
    :maxdepth: 2
    
-   introduction/index.rst
    quick-start/index.rst
-   new-tech-doc/index.rst
-   server-maintenance/index.rst
