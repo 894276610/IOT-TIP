@@ -1,7 +1,0 @@
-IOT-TIP代码介绍
-==========================
-
-.. toctree::
-   :maxdepth: 2
-
-   preprocessing.rst
