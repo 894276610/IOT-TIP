@@ -1,0 +1,280 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>自动部署新文档脚本技术路线 &mdash; IOT-TIP 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="技术文档服务器维护指南" href="../server-maintenance/index.html" />
+    <link rel="prev" title="技术文档网页快速搭建" href="init-new-web.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            IOT-TIP
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">IOT-TIP项目简介</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">IOT-TIP快速上手</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">新建技术文档指南</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="init-new-web.html">技术文档网页快速搭建</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">自动部署新文档脚本技术路线</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../server-maintenance/index.html">技术文档服务器维护指南</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">IOT-TIP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">新建技术文档指南</a></li>
+      <li class="breadcrumb-item active">自动部署新文档脚本技术路线</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/new-tech-doc/auto-new.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>自动部署新文档脚本技术路线<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<ol class="arabic simple">
+<li><p>客户端程序需要收集的信息/服务程序接收新文档指令所需消息</p></li>
+</ol>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><dl class="field-list simple">
+<dt class="field-odd">header<span class="colon">:</span></dt>
+<dd class="field-odd"><p>“字段名称”</p>
+</dd>
+</dl>
+</td>
+<td><p>数据类型</p></td>
+<td><p>备注</p></td>
+</tr>
+<tr class="row-even"><td><dl class="field-list simple">
+<dt class="field-odd">widths<span class="colon">:</span></dt>
+<dd class="field-odd"><p>30</p>
+</dd>
+</dl>
+</td>
+<td><p>20</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-odd"><td><dl class="field-list simple">
+<dt class="field-odd">width<span class="colon">:</span></dt>
+<dd class="field-odd"><p>60%</p>
+</dd>
+</dl>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><dl class="field-list simple">
+<dt class="field-odd">align<span class="colon">:</span></dt>
+<dd class="field-odd"><p>center</p>
+</dd>
+</dl>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>服务器IP</p></td>
+<td><p>字符串</p></td>
+<td><p>技术文档公网IP</p></td>
+</tr>
+<tr class="row-odd"><td><p>端口号</p></td>
+<td><p>int</p></td>
+<td><p>技术文档服务器监听程序端口IP</p></td>
+</tr>
+<tr class="row-even"><td><p>WebHooks路径</p></td>
+<td><p>字符串</p></td>
+<td><p>Git仓库与服务器js服务器WebHooks使用</p></td>
+</tr>
+<tr class="row-odd"><td><p>仓库名称</p></td>
+<td><p>字符串</p></td>
+<td><p>仓库URL;项目名称</p></td>
+</tr>
+<tr class="row-even"><td><p>口令</p></td>
+<td><p>字符串</p></td>
+<td><p>Webhooks使用</p></td>
+</tr>
+</tbody>
+</table>
+<ol class="arabic simple" start="2">
+<li><p>客户端程序界面</p></li>
+</ol>
+<p>可以是Web界面，就在服务器端开这个服务，省去了来回传输的麻烦，也可以检测端口。
+手动放开端口或者设置不同的path路径来解决GiteeHandle的问题</p>
+<ol class="arabic simple" start="3">
+<li><p>服务端脚本</p></li>
+</ol>
+<ol class="loweralpha simple">
+<li><p>建立仓库 设置gitee地址</p></li>
+<li><p>拉取仓库功能脚本</p></li>
+<li><p>nginx配置新增网页后缀以及目标文件夹路径 重新reload nginx</p></li>
+<li><p>webhooks配置对新端口的检测处理或者对新的路径的检测处理</p></li>
+</ol>
+<p>new_lines=(‘new line 1 with a tab’$’t’’value’ “new line 2” “new line 3”) #这样才可以输出制表符</p>
+<p>var http = require(‘http’)
+var createHandler = require(‘gitee-webhook-handler’)
+var exec = require(‘child_process’).exec
+var handler = createHandler({ path: ‘/webhook’, secret: ‘mysecret’ })
+var handler_maintenance = createHandler({path: ‘/maintenance’, secret: ‘maintenance’ })</p>
+<dl>
+<dt>http.createServer(function (req, res) {</dt><dd><dl class="simple">
+<dt>handler(req, res, function (err) {</dt><dd><p>res.statusCode = 404
+res.end(‘no such location’)</p>
+</dd>
+</dl>
+<p>})</p>
+</dd>
+</dl>
+<p>}).listen(7777)</p>
+<dl>
+<dt>http.createServer(function(req,res){</dt><dd><dl class="simple">
+<dt>handler_maintenance(req, res, function(err){</dt><dd><p>res.statusCode = 404
+res.end(‘no such location’)</p>
+</dd>
+</dl>
+<p>})</p>
+</dd>
+</dl>
+<p>}).listen(9110)</p>
+<dl class="simple">
+<dt>handler.on(‘error’, function (err) {</dt><dd><p>console.error(‘Error:’, err.message)</p>
+</dd>
+</dl>
+<p>})</p>
+<dl class="simple">
+<dt>handler_maintenance.on(‘error’, function (err) {</dt><dd><p>console.error(‘Error:’, err.message)</p>
+</dd>
+</dl>
+<p>})</p>
+<dl>
+<dt>handler_maintenance.on(‘Push Hook’, function(event){</dt><dd><dl>
+<dt>console.log(‘Received a push event for %s to %s’,</dt><dd><p>event.payload.repository.name,
+event.payload.ref)</p>
+</dd>
+<dt>exec(‘sh ./maintenance.sh’, function(error,stdout,stderr) {</dt><dd><dl class="simple">
+<dt>if(error){</dt><dd><p>console.error(‘error:n ‘+ error);
+return;</p>
+</dd>
+</dl>
+<p>}
+console.log(‘stdout:n’ + stdout);
+console.log(‘stderr:n’ + stderr);</p>
+</dd>
+</dl>
+<p>});</p>
+</dd>
+</dl>
+<p>})</p>
+<dl>
+<dt>handler.on(‘Push Hook’, function (event) {</dt><dd><dl>
+<dt>console.log(‘Received a push event for %s to %s’,</dt><dd><p>event.payload.repository.name,
+event.payload.ref)
+exec(‘sh ./tsn-ns3-docs-deploy.sh’, function (error, stdout, stderr) {</p>
+<blockquote>
+<div><dl class="simple">
+<dt>if(error) {</dt><dd><p>console.error(‘error:n’ + error);
+return;</p>
+</dd>
+</dl>
+<p>}
+console.log(‘stdout:n’ + stdout);
+console.log(‘stderr:n’ + stderr);</p>
+</div></blockquote>
+<p>});</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>})</p>
+<p>success!!!!!</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="init-new-web.html" class="btn btn-neutral float-left" title="技术文档网页快速搭建" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../server-maintenance/index.html" class="btn btn-neutral float-right" title="技术文档服务器维护指南" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 2025.12.08 1:19:07 PM.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+数据集
+================
+
+采用Aalto大学的数据集,主要是因为这个数据集被很多研究者使用,便于进行比较。
+
+Aalto数据集: https://github.com/andypitcher/IoT_Sentinel.git

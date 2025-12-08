@@ -1,0 +1,219 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>技术文档网页快速搭建 &mdash; IOT-TIP 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="自动部署新文档脚本技术路线" href="auto-new.html" />
+    <link rel="prev" title="新建技术文档指南" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            IOT-TIP
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">IOT-TIP项目简介</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">IOT-TIP快速上手</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">新建技术文档指南</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">技术文档网页快速搭建</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pc">下载模板-PC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">代码托管</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nginx-webhook">服务器配置-Nginx-Webhook</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="auto-new.html">自动部署新文档脚本技术路线</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../server-maintenance/index.html">技术文档服务器维护指南</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">IOT-TIP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">新建技术文档指南</a></li>
+      <li class="breadcrumb-item active">技术文档网页快速搭建</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/new-tech-doc/init-new-web.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>技术文档网页快速搭建<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="pc">
+<h2>下载模板-PC<a class="headerlink" href="#pc" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>git clone 下载模板 <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span> <span class="pre">git&#64;gitee.com:daikunling/sphinx-template.git</span></code></p></li>
+<li><p>根据文档名称修改内容 <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> 中</p></li>
+</ol>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>project = &#39;Your Project Name&#39;
+html_logo = &quot;your-logo.svg&quot;
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>vscode编辑时，打开根目录（例: web-maintenance-manual 目录）， <code class="docutils literal notranslate"><span class="pre">.vscode</span></code> 文件夹下有渲染的配置</p>
+</div>
+</section>
+<section id="id2">
+<h2>代码托管<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Gitee新建代码仓库</p></li>
+<li><p>修改本地克隆模板的仓库地址 <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">set-url</span> <span class="pre">origin</span> <span class="pre">[new-remote-addr]</span></code></p></li>
+<li><p>双击 upload_to_gitee.bat 上传</p></li>
+<li><p>设置仓库 Webhooks</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">URL</span><span class="p">:</span> <span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">server</span><span class="o">-</span><span class="n">ip</span><span class="p">:</span><span class="n">listen</span><span class="o">-</span><span class="n">port</span><span class="o">/</span><span class="n">designated</span><span class="o">-</span><span class="n">path</span>
+</pre></div>
+</div>
+</section>
+<section id="nginx-webhook">
+<h2>服务器配置-Nginx-Webhook<a class="headerlink" href="#nginx-webhook" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>拉取仓库</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">lighthouse</span>
+<span class="n">sudo</span> <span class="n">git</span> <span class="n">clone</span> <span class="n">git</span><span class="nd">@gitee</span><span class="o">.</span><span class="n">com</span><span class="p">:</span><span class="n">daikunling</span><span class="o">/</span><span class="n">project</span><span class="o">-</span><span class="n">name</span><span class="o">.</span><span class="n">git</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>nginx配置修改</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">nginx</span><span class="o">/</span><span class="n">sites</span><span class="o">-</span><span class="n">enabled</span>
+</pre></div>
+</div>
+<p>加路径</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">location</span> <span class="o">/</span><span class="n">your</span><span class="o">-</span><span class="n">path</span> <span class="p">{</span>
+    <span class="n">alias</span> <span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">lighthouse</span><span class="o">/</span><span class="n">your</span><span class="o">-</span><span class="nb">dir</span><span class="o">-</span><span class="n">name</span><span class="o">/</span><span class="n">build</span><span class="o">/</span><span class="n">html</span><span class="o">/</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>应用nginx配置 <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">nginx</span> <span class="pre">-s</span> <span class="pre">reload</span></code></p></li>
+<li><p>gitee-webhook.js 添加对当前端口监测的处理</p></li>
+</ol>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="nx">handler_maintenance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">createHandler</span><span class="p">({</span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;/your-path&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">secret</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;your-secret&#39;</span><span class="w"> </span><span class="p">})</span>
+<span class="nx">http</span><span class="p">.</span><span class="nx">createServer</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">req</span><span class="p">,</span><span class="nx">res</span><span class="p">){</span>
+<span class="w">    </span><span class="nx">handler_maintenance</span><span class="p">(</span><span class="nx">req</span><span class="p">,</span><span class="w"> </span><span class="nx">res</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="p">(</span><span class="nx">err</span><span class="p">){</span>
+<span class="w">            </span><span class="nx">res</span><span class="p">.</span><span class="nx">statusCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">404</span>
+<span class="w">            </span><span class="nx">res</span><span class="p">.</span><span class="nx">end</span><span class="p">(</span><span class="s1">&#39;no such location&#39;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">})</span>
+<span class="p">}).</span><span class="nx">listen</span><span class="p">(</span><span class="nx">your</span><span class="o">-</span><span class="nx">port</span><span class="p">)</span>
+
+<span class="nx">handler_maintenance</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;error&#39;</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="p">.</span><span class="nx">message</span><span class="p">)</span>
+<span class="p">})</span>
+
+<span class="nx">handler_maintenance</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;Push Hook&#39;</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="p">(</span><span class="nx">event</span><span class="p">){</span>
+<span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Received a push event for %s to %s&#39;</span><span class="p">,</span>
+<span class="w">                </span><span class="nx">event</span><span class="p">.</span><span class="nx">payload</span><span class="p">.</span><span class="nx">repository</span><span class="p">.</span><span class="nx">name</span><span class="p">,</span>
+<span class="w">                </span><span class="nx">event</span><span class="p">.</span><span class="nx">payload</span><span class="p">.</span><span class="nx">ref</span><span class="p">)</span>
+<span class="w">        </span><span class="nx">exec</span><span class="p">(</span><span class="s1">&#39;sh ./maintenance.sh&#39;</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="p">(</span><span class="nx">error</span><span class="p">,</span><span class="nx">stdout</span><span class="p">,</span><span class="nx">stderr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="p">(</span><span class="nx">error</span><span class="p">){</span>
+<span class="w">                        </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;error:\n &#39;</span><span class="o">+</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="w">                        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;stdout:\n&#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">stdout</span><span class="p">);</span>
+<span class="w">                </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;stderr:\n&#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">stderr</span><span class="p">);</span>
+<span class="w">        </span><span class="p">});</span>
+
+<span class="p">})</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="5">
+<li><p>重启pm2</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">lighthouse</span><span class="o">/</span><span class="n">Webhooks</span>
+<span class="n">sudo</span> <span class="n">pm2</span> <span class="n">restart</span> <span class="n">gitee</span><span class="o">-</span><span class="n">webhook</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="6">
+<li><p>放开防火墙</p></li>
+</ol>
+<p>在腾讯云的管理界面放开相应端口的流量进入（手动）</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="新建技术文档指南" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="auto-new.html" class="btn btn-neutral float-right" title="自动部署新文档脚本技术路线" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 2025.12.08 1:19:07 PM.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
